@@ -15,12 +15,13 @@ const router = Router();
 
 // Public
 router.get("/", listProducts);
-router.get("/:slug", getProductBySlug);
 
 // Admin
 router.get("/admin/:id", verifyAdmin, getProductById);
 router.post("/", verifyAdmin, createProduct);
 router.patch("/:id", verifyAdmin, updateProduct);
 router.delete("/:id", verifyAdmin, deleteProduct);
+
+router.get("/:slug", getProductBySlug);
 
 export default router;
